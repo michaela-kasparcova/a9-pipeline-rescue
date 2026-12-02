@@ -21,6 +21,13 @@ def test_healthz_is_ok():
     assert r.get_json()["status"] == "ok"
 
 
+def test_health_is_ok_on_cloud_run_safe_path():
+    # Cloud Run's front end reserves /healthz, so the pipeline's smoke tests call /health
+    r = client().get("/health")
+    assert r.status_code == 200
+    assert r.get_json()["status"] == "ok"
+
+
 def test_home_requires_login():
     r = client().get("/")
     assert r.status_code == 302 and "/login" in r.headers["Location"]
