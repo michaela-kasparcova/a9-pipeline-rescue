@@ -128,7 +128,7 @@ jobs:
       id-token: write     # OIDC token for keyless login to Google Cloud (WIF)
     runs-on: ubuntu-latest
     environment:
-      name: production
+      name: prod
       url: ${{ steps.deploy.outputs.url }}
     steps:
       - uses: google-github-actions/auth@v2
