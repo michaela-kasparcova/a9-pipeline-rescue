@@ -111,7 +111,8 @@ def logout():
     session.clear()
     return redirect(url_for("login"))
 
-@app.route("/healthz")
+@app.route("/health")   # Cloud Run reserves paths ending in "z" (e.g. /healthz), so smoke tests use /health
+@app.route("/healthz")  # kept for local docker runs
 def healthz():
     return {"status": "ok", "host": HOST, "target": TARGET}
 
